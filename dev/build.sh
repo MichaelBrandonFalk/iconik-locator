@@ -14,12 +14,7 @@ GUI_ICON="assets/app_icon.icns"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DIST="${ROOT}/dist"
 BUILD="${ROOT}/build"
-VERSION="$(python3 - "$ROOT/$SRC" <<'PY'
-import re, sys
-text = open(sys.argv[1], encoding="utf-8").read()
-print(re.search(r'^VERSION = "([^"]+)"', text, re.M).group(1))
-PY
-)"
+VERSION="$(python3 "$ROOT/release_metadata.py" --version)"
 VERSION_TAG="v${VERSION//./_}"
 export PYINSTALLER_CONFIG_DIR="${ROOT}/.pyinstaller"
 
@@ -114,12 +109,15 @@ arch -arm64 "$ARM_PY" -m PyInstaller \
   --windowed \
   --clean \
   --icon "$GUI_ICON" \
+  --osx-bundle-identifier "com.michaelbrandonfalk.iconik-locator" \
   --name "${GUI_APP_NAME} ${VERSION}_arm64" \
   --distpath "$DIST" \
   --workpath "${BUILD}/${APP_NAME}_gui_arm64" \
   --specpath "$ROOT" \
   "$GUI_SRC"
-sign_if_possible "${DIST}/${GUI_APP_NAME} ${VERSION}_arm64.app"
+python3 "$ROOT/release_metadata.py" --stamp-mac "${DIST}/${GUI_APP_NAME} ${VERSION}_arm64.app"
+codesign --force --deep --sign - "${DIST}/${GUI_APP_NAME} ${VERSION}_arm64.app"
+codesign --verify --deep --strict "${DIST}/${GUI_APP_NAME} ${VERSION}_arm64.app"
 ARTIFACTS+=("${GUI_APP_NAME} ${VERSION}_arm64.app")
 
 X86_PY="$(detect_x86_python || true)"
@@ -142,12 +140,15 @@ if [[ -n "$X86_PY" ]]; then
     --windowed \
     --clean \
     --icon "$GUI_ICON" \
+    --osx-bundle-identifier "com.michaelbrandonfalk.iconik-locator" \
     --name "${GUI_APP_NAME} ${VERSION}_x86_64" \
     --distpath "$DIST" \
     --workpath "${BUILD}/${APP_NAME}_gui_x86_64" \
     --specpath "$ROOT" \
     "$GUI_SRC"
-  sign_if_possible "${DIST}/${GUI_APP_NAME} ${VERSION}_x86_64.app"
+  python3 "$ROOT/release_metadata.py" --stamp-mac "${DIST}/${GUI_APP_NAME} ${VERSION}_x86_64.app"
+  codesign --force --deep --sign - "${DIST}/${GUI_APP_NAME} ${VERSION}_x86_64.app"
+  codesign --verify --deep --strict "${DIST}/${GUI_APP_NAME} ${VERSION}_x86_64.app"
   ARTIFACTS+=("${GUI_APP_NAME} ${VERSION}_x86_64.app")
 else
   echo "WARNING: Skipping x86_64 build; no Intel/Rosetta Python 3 was found." >&2

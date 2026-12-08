@@ -40,7 +40,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 
-VERSION = "7.0.11"
+VERSION = "7.0.12"
 APP_NAME = "Iconik Storage Locator"
 def config_directory() -> str:
     if sys.platform == "darwin":

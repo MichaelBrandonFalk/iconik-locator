@@ -10,11 +10,12 @@ import sys
 import tarfile
 
 import iconik_locator as loc
+from release_metadata import DEB_PACKAGE, release_version, write_portable_version
 
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
-VERSION = loc.VERSION
+VERSION = release_version()
 TAG = "v" + VERSION.replace(".", "_")
 
 
@@ -22,7 +23,7 @@ def run(*args):
     subprocess.run([str(arg) for arg in args], cwd=ROOT, check=True)
 
 
-def build():
+def build(portable_only=False):
     if sys.platform not in ("win32", "linux"):
         raise SystemExit("Run this builder on Windows or Linux.")
     from PIL import Image
@@ -48,6 +49,7 @@ def build():
     run(*args)
     folder = DIST / name
     binary = folder / (name + ".exe" if windows else name)
+    write_portable_version(folder)
     report = DIST / "gui-smoke.json"
     run(binary, "--smoke-test", report)
     if json.loads(report.read_text())["version"] != VERSION:
@@ -69,6 +71,7 @@ def build():
         with tarfile.open(archive, "w:gz") as tar:
             tar.add(folder, arcname=name)
         artifacts.append(archive)
+    if not windows and not portable_only:
         package = ROOT / "build/deb"
         if package.exists():
             shutil.rmtree(package)
@@ -76,7 +79,7 @@ def build():
         install = package / "opt/iconik-locator"
         shutil.copytree(folder, install)
         (package / "DEBIAN/control").write_text(
-            f"Package: iconik-locator\nVersion: {VERSION}\nArchitecture: amd64\n"
+            f"Package: {DEB_PACKAGE}\nVersion: {VERSION}\nArchitecture: amd64\n"
             "Maintainer: Michael Brandon Falk\nSection: utils\nPriority: optional\n"
             "Depends: libc6 (>= 2.35), libx11-6, libxext6, libxrender1, libxft2, libfontconfig1, libfreetype6, gnome-keyring\n"
             "Description: Locate S3 and storage paths for Iconik assets\n", encoding="utf-8")
@@ -95,4 +98,10 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--portable-only", action="store_true", help="Build only the Linux portable archive; preserve the existing DEB")
+    args = parser.parse_args()
+    if args.portable_only and sys.platform != "linux":
+        parser.error("--portable-only is supported on Linux")
+    build(portable_only=args.portable_only)
