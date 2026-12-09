@@ -29,7 +29,7 @@ class ReleaseTests(unittest.TestCase):
                 info.size = len(payload)
                 archive.addfile(info, io.BytesIO(payload))
             package = root / "test.deb"
-            subprocess.run(["ar", "rc", package.name, control.name], cwd=root, check=True, capture_output=True)
+            subprocess.run(["ar", "rcS", package.name, control.name], cwd=root, check=True, capture_output=True)
             self.assertEqual(suite.deb_member(package, control.name, "./control"), payload)
 
     def manifest(self):

@@ -25,6 +25,7 @@ jobs:
         shell: bash
         run: |
           if [ -f sweet-suite-release.json ]; then
+            python3 -m unittest discover -s tests
             python3 -m venv /tmp/iconik-manifest-tools
             /tmp/iconik-manifest-tools/bin/python -m pip install pefile==2024.8.26
             sudo apt-get update
