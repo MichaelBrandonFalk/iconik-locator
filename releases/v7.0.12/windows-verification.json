@@ -1,0 +1,19 @@
+{
+    "filename": "Iconik_Locator_App_v7_0_11_windows_x86_64.zip",
+    "url": "https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.11/Iconik_Locator_App_v7_0_11_windows_x86_64.zip",
+    "sha256": "597f88234ae888ddf735aecf1a53bd927facb70ffeb3c03cb8c333a6c5c59820",
+    "metadata": {
+        "displayName": "Iconik Storage Locator",
+        "installedVersion": "7.0.11",
+        "versionSource": "PE ProductVersion",
+        "executable": "Iconik Locator 7.0.11/Iconik Locator 7.0.11.exe",
+        "portableMarker": null,
+        "uninstallRegistry": null,
+        "packageKind": "portable GUI; no installer identity exists"
+    },
+    "nativeVersionInfo": {
+        "ProductVersion": "7.0.11",
+        "FileVersion": "7.0.11",
+        "ProductName": "Iconik Storage Locator"
+    }
+}

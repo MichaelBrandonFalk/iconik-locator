@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "appId": "iconik-locator",
+  "name": "Iconik Locator",
+  "downloads": [
+    {
+      "version": "7.0.12",
+      "os": "macos",
+      "arch": "arm64",
+      "format": "zip",
+      "url": "https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.12/Iconik_Locator_App_v7_0_12_arm64.zip",
+      "sha256": "f5d70e8aee9141c70d5d6642089e07b8c10c0e89581677b41e58798d55a3878c"
+    },
+    {
+      "version": "7.0.11",
+      "os": "windows",
+      "arch": "x64",
+      "format": "zip",
+      "url": "https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.11/Iconik_Locator_App_v7_0_11_windows_x86_64.zip",
+      "sha256": "597f88234ae888ddf735aecf1a53bd927facb70ffeb3c03cb8c333a6c5c59820"
+    },
+    {
+      "version": "7.0.11",
+      "os": "linux",
+      "arch": "x64",
+      "format": "deb",
+      "url": "https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.11/Iconik_Locator_App_v7_0_11_linux_amd64.deb",
+      "sha256": "98d89268fb49334298947e0593385ddb80c886ff57978976d96ee9da29966ea9"
+    },
+    {
+      "version": "7.0.12",
+      "os": "linux",
+      "arch": "x64",
+      "format": "tar.gz",
+      "url": "https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.12/Iconik_Locator_App_v7_0_12_linux_x86_64.tar.gz",
+      "sha256": "56ed1051362c8cedf997ded5b6cbc10a71c1f6e7435e6bb2eaea4b23362a8106"
+    }
+  ]
+}

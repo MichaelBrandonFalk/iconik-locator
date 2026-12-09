@@ -8,8 +8,8 @@ Get the latest version below. Extract the `.zip` and run the app or executable.
 
 * [**Windows 10/11 v7.0.11 (Intel/AMD 64-bit ZIP)**](https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.11/Iconik_Locator_App_v7_0_11_windows_x86_64.zip)
 * [**Linux Mint 21/22 v7.0.11 (64-bit DEB installer)**](https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.11/Iconik_Locator_App_v7_0_11_linux_amd64.deb)
-* [**Linux portable v7.0.11 (64-bit archive)**](https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.11/Iconik_Locator_App_v7_0_11_linux_x86_64.tar.gz)
-* [**macOS App v7.0.11 (Apple Silicon)**](https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.11/Iconik_Locator_App_v7_0_11_arm64.zip)
+* [**Linux portable v7.0.12 (64-bit archive)**](https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.12/Iconik_Locator_App_v7_0_12_linux_x86_64.tar.gz)
+* [**macOS App v7.0.12 (Apple Silicon)**](https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.12/Iconik_Locator_App_v7_0_12_arm64.zip)
 * [**GitHub repo and advanced options**](https://github.com/MichaelBrandonFalk/iconik-locator)
 
 ## Install And Open
@@ -22,7 +22,7 @@ Windows: right-click the ZIP, choose **Extract All**, and open **Iconik Locator 
 
 Linux Mint 21/22: double-click the `.deb`, select **Install Package**, and open **Iconik Locator** from the application menu. The portable archive can also be extracted and run directly; allow execution in file Properties > Permissions if needed.
 
-Mac: extract the ZIP, move **Iconik Locator 7.0.11_arm64.app** to Applications, and open it.
+Mac: extract the ZIP, move **Iconik Locator 7.0.12_arm64.app** to Applications, and open it.
 
 Python is included in all downloads. Windows/Linux builds target Intel/AMD 64-bit computers.
 
@@ -156,6 +156,12 @@ For high-speed, successive lookups, run the tool without an input argument to en
 ```
 
 Simply paste an Iconik link or UUID and press Enter. The tool will display the results and immediately prompt for the next one. Type `help` for instructions or `q` to quit.
+
+## Sweet Suite Release Metadata
+
+Sweet Suite app ID: `iconik-locator`. The public [release manifest](https://michaelbrandonfalk.github.io/iconik-locator/sweet-suite-release.json) contains verified GUI downloads, per-format versions, direct public URLs, and SHA-256 hashes. Windows GUI and Linux DEB 7.0.11 retain their existing correct native metadata and published bytes; Mac and Linux portable 7.0.12 add corrected installed versions/markers. CLI-only packages are excluded from this manifest.
+
+See [Sweet Suite integration and legacy identities](sweet_suite_integration.md) for exact package IDs, portable layouts, Mac filename aliases, native verification coverage, and the release commands. New Mac bundles use `com.michaelbrandonfalk.iconik-locator` with real bundle versions. Windows is a portable GUI ZIP with PE version resources, not a registered installer. The Linux DEB package remains `iconik-locator`.
 
 ## Build
 

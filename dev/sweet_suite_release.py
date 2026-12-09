@@ -6,7 +6,6 @@ Cached artifacts are reused only when their hash matches GitHub's published dige
 
 import argparse
 import hashlib
-import io
 import json
 from pathlib import Path, PurePosixPath
 import plistlib
@@ -159,7 +158,7 @@ def verify_public_artifact(record, cache, releases):
     with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=60) as response:
         require(response.status == 200, "Download is not public/live")
     path = cache / tag / filename
-    published_digest = asset.get("digest", "").removeprefix("sha256:")
+    published_digest = (asset.get("digest") or "").removeprefix("sha256:")
     digest = hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None
     if digest != published_digest or not published_digest:
         path.parent.mkdir(parents=True, exist_ok=True)

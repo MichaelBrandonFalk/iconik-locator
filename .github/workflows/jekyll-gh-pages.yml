@@ -21,6 +21,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Verify Sweet Suite records against public installer bytes
+        shell: bash
+        run: |
+          if [ -f sweet-suite-release.json ]; then
+            python3 -m venv /tmp/iconik-manifest-tools
+            /tmp/iconik-manifest-tools/bin/python -m pip install pefile==2024.8.26
+            sudo apt-get update
+            sudo apt-get install -y zstd
+            /tmp/iconik-manifest-tools/bin/python dev/sweet_suite_release.py --plan dev/sweet-suite-downloads.json --cache /tmp/iconik-public-downloads --output /tmp/iconik-verified-manifest.json --evidence /tmp/iconik-public-verification.json
+            /tmp/iconik-manifest-tools/bin/python -c 'import json; assert json.load(open("sweet-suite-release.json")) == json.load(open("/tmp/iconik-verified-manifest.json")), "Manifest differs from verified public packages"'
+          fi
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Build with Jekyll
