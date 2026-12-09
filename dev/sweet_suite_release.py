@@ -13,6 +13,7 @@ import re
 import shutil
 import struct
 import subprocess
+import sys
 import tarfile
 import urllib.parse
 import urllib.request
@@ -64,9 +65,18 @@ def binary_arch(data, kind):
 
 def deb_member(path, archive, member):
     # Read only named files; never extract an untrusted archive onto the filesystem.
+    args = ["tar", "-xOf", "-", member]
+    if sys.platform == "linux":
+        # GNU tar cannot auto-detect compressed archives received through stdin.
+        flags = {".zst": "--zstd", ".xz": "--xz", ".gz": "--gzip", ".bz2": "--bzip2"}
+        for suffix, flag in flags.items():
+            if archive.endswith(suffix):
+                args.insert(1, flag)
+                break
     with subprocess.Popen(["ar", "-p", str(path), archive], stdout=subprocess.PIPE) as source:
-        result = subprocess.run(["tar", "-xOf", "-", member], stdin=source.stdout, capture_output=True, check=True)
+        result = subprocess.run(args, stdin=source.stdout, capture_output=True)
         source.stdout.close()
+        require(result.returncode == 0, result.stderr.decode(errors="replace"))
         require(source.wait() == 0, "DEB archive read failed")
     return result.stdout
 

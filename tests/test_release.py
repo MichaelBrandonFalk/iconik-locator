@@ -1,8 +1,12 @@
 import copy
+import io
 import json
 from pathlib import Path
 import plistlib
 import sys
+import shutil
+import subprocess
+import tarfile
 import tempfile
 import unittest
 import zipfile
@@ -14,6 +18,20 @@ import sweet_suite_release as suite
 
 
 class ReleaseTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("ar") and shutil.which("tar"), "Requires native archive tools")
+    def test_compressed_deb_member_is_read_from_pipe(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            payload = b"Package: iconik-locator\nVersion: 7.0.11\n"
+            control = root / "control.tar.xz"
+            with tarfile.open(control, "w:xz") as archive:
+                info = tarfile.TarInfo("./control")
+                info.size = len(payload)
+                archive.addfile(info, io.BytesIO(payload))
+            package = root / "test.deb"
+            subprocess.run(["ar", "rc", package.name, control.name], cwd=root, check=True, capture_output=True)
+            self.assertEqual(suite.deb_member(package, control.name, "./control"), payload)
+
     def manifest(self):
         return {"schemaVersion": 1, "appId": "iconik-locator", "name": "Iconik Locator", "downloads": [
             {"version": "7.0.11", "os": "windows", "arch": "x64", "format": "zip", "sha256": "a" * 64,
