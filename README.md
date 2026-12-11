@@ -9,7 +9,7 @@ Get the latest version below. Extract the `.zip` and run the app or executable.
 * [**Windows 10/11 v7.0.11 (Intel/AMD 64-bit ZIP)**](https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.11/Iconik_Locator_App_v7_0_11_windows_x86_64.zip)
 * [**Linux Mint 21/22 v7.0.11 (64-bit DEB installer)**](https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.11/Iconik_Locator_App_v7_0_11_linux_amd64.deb)
 * [**Linux portable v7.0.12 (64-bit archive)**](https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.12/Iconik_Locator_App_v7_0_12_linux_x86_64.tar.gz)
-* [**macOS App v7.0.12 (Apple Silicon)**](https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.12/Iconik_Locator_App_v7_0_12_arm64.zip)
+* [**macOS App v7.0.13 (Apple Silicon)**](https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.13/Iconik_Locator_App_v7_0_13_arm64.zip)
 * [**GitHub repo and advanced options**](https://github.com/MichaelBrandonFalk/iconik-locator)
 
 ## Install And Open
@@ -22,7 +22,7 @@ Windows: right-click the ZIP, choose **Extract All**, and open **Iconik Locator 
 
 Linux Mint 21/22: double-click the `.deb`, select **Install Package**, and open **Iconik Locator** from the application menu. The portable archive can also be extracted and run directly; allow execution in file Properties > Permissions if needed.
 
-Mac: extract the ZIP, move **Iconik Locator 7.0.12_arm64.app** to Applications, and open it.
+Mac: extract the ZIP, move **Iconik Locator 7.0.13_arm64.app** to Applications, and open it.
 
 Python is included in all downloads. Windows/Linux builds target Intel/AMD 64-bit computers.
 

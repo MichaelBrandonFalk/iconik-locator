@@ -34,7 +34,9 @@ def stamp_mac(bundle):
                 CFBundleShortVersionString=release_version(), CFBundleVersion=release_version())
     with path.open("wb") as output:
         plistlib.dump(info, output)
-    write_portable_version(bundle / "Contents/MacOS")
+    resources = bundle / "Contents/Resources"
+    resources.mkdir(exist_ok=True)
+    write_portable_version(resources)
 
 
 if __name__ == "__main__":

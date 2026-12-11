@@ -94,10 +94,10 @@ def inspect_artifact(path, record):
             base = names[0].removesuffix("Info.plist")
             executable = base + "MacOS/" + info["CFBundleExecutable"]
             require(binary_arch(archive.read(executable), "mach") == arch, "Mac architecture mismatch")
-            marker(archive.read(base + "MacOS/app-version.json"), version)
+            marker(archive.read(base + "Resources/app-version.json"), version)
         return {"bundleId": MAC_BUNDLE_ID, "displayName": info["CFBundleDisplayName"], "installedVersion": version,
                 "versionSource": "CFBundleShortVersionString", "executable": executable,
-                "portableMarker": base + "MacOS/app-version.json"}
+                "portableMarker": base + "Resources/app-version.json"}
     if os_name == "windows" and fmt == "zip":
         import pefile
         with zipfile.ZipFile(path) as archive:

@@ -1,10 +1,10 @@
 [
   {
-    "version": "7.0.12",
+    "version": "7.0.13",
     "os": "macos",
     "arch": "arm64",
     "format": "zip",
-    "url": "https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.12/Iconik_Locator_App_v7_0_12_arm64.zip"
+    "url": "https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.13/Iconik_Locator_App_v7_0_13_arm64.zip"
   },
   {
     "version": "7.0.11",

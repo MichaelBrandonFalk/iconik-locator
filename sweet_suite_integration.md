@@ -40,7 +40,7 @@ New portable builds use this exact marker:
 {"appId": "iconik-locator", "version": "7.0.12"}
 ```
 
-* Mac: `Iconik Locator 7.0.12_arm64.app/Contents/MacOS/app-version.json`, beside the bundle executable.
+* Mac: `Iconik Locator 7.0.12_arm64.app/Contents/Resources/app-version.json`, beside the bundle executable.
 * Linux archive: `iconik-locator-7.0.12/app-version.json`, beside `iconik-locator-7.0.12`.
 * Future Windows builds: `Iconik Locator <version>/app-version.json`, beside `Iconik Locator <version>.exe` and `_internal/`. The unchanged 7.0.11 archive is the documented legacy exception.
 * Future DEB builds also carry the marker inside `/opt/iconik-locator`; dpkg remains their authoritative installed metadata. `Package=iconik-locator` is retained.

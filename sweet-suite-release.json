@@ -4,12 +4,12 @@
   "name": "Iconik Locator",
   "downloads": [
     {
-      "version": "7.0.12",
+      "version": "7.0.13",
       "os": "macos",
       "arch": "arm64",
       "format": "zip",
-      "url": "https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.12/Iconik_Locator_App_v7_0_12_arm64.zip",
-      "sha256": "f5d70e8aee9141c70d5d6642089e07b8c10c0e89581677b41e58798d55a3878c"
+      "url": "https://github.com/MichaelBrandonFalk/iconik-locator/releases/download/v7.0.13/Iconik_Locator_App_v7_0_13_arm64.zip",
+      "sha256": "d524bcbc1cbc4924521bf876b15fa56cd6684c1d94665bbf8f585dc2eb15a9f6"
     },
     {
       "version": "7.0.11",

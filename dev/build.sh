@@ -154,6 +154,17 @@ else
   echo "WARNING: Skipping x86_64 build; no Intel/Rosetta Python 3 was found." >&2
 fi
 
+package_gui() (
+  set -e
+  local app="$1" archive="$2"
+  local check
+  check="$(mktemp -d)"
+  trap 'rm -rf "$check"' EXIT
+  ditto -c -k --keepParent "$app" "$archive"
+  ditto -x -k "$archive" "$check"
+  codesign --verify --deep --strict "$check/$app"
+)
+
 msg "Packaging"
 cd "$DIST"
 if [[ -f "${APP_NAME}_arm64" ]]; then
@@ -167,12 +178,12 @@ if [[ -f "${APP_NAME}_x86_64" ]]; then
   CHECKSUM_ARTIFACTS+=("${APP_NAME}_x86_64.zip")
 fi
 if [[ -d "${GUI_APP_NAME} ${VERSION}_arm64.app" ]]; then
-  zip -q -r "Iconik_Locator_App_${VERSION_TAG}_arm64.zip" "${GUI_APP_NAME} ${VERSION}_arm64.app"
+  package_gui "${GUI_APP_NAME} ${VERSION}_arm64.app" "Iconik_Locator_App_${VERSION_TAG}_arm64.zip"
   ARTIFACTS+=("Iconik_Locator_App_${VERSION_TAG}_arm64.zip")
   CHECKSUM_ARTIFACTS+=("Iconik_Locator_App_${VERSION_TAG}_arm64.zip")
 fi
 if [[ -d "${GUI_APP_NAME} ${VERSION}_x86_64.app" ]]; then
-  zip -q -r "Iconik_Locator_App_${VERSION_TAG}_x86_64.zip" "${GUI_APP_NAME} ${VERSION}_x86_64.app"
+  package_gui "${GUI_APP_NAME} ${VERSION}_x86_64.app" "Iconik_Locator_App_${VERSION_TAG}_x86_64.zip"
   ARTIFACTS+=("Iconik_Locator_App_${VERSION_TAG}_x86_64.zip")
   CHECKSUM_ARTIFACTS+=("Iconik_Locator_App_${VERSION_TAG}_x86_64.zip")
 fi

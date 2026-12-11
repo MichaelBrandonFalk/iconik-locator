@@ -67,7 +67,7 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(info["CFBundleIdentifier"], "com.michaelbrandonfalk.iconik-locator")
             self.assertEqual(info["CFBundleShortVersionString"], metadata.VERSION)
             self.assertEqual(info["CFBundleVersion"], metadata.VERSION)
-            self.assertEqual(json.loads((bundle / "Contents/MacOS/app-version.json").read_text()),
+            self.assertEqual(json.loads((bundle / "Contents/Resources/app-version.json").read_text()),
                              {"appId": "iconik-locator", "version": metadata.VERSION})
 
     def test_cli_archive_cannot_be_listed_as_mac_gui(self):
